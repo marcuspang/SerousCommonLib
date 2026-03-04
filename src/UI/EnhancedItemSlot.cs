@@ -96,7 +96,6 @@ namespace SerousCommonLib.UI {
 			Scale = scale;
 
 			storedItem = new Item();
-			storedItem.SetDefaults();
 
 			Width.Set(TextureAssets.InventoryBack9.Value.Width * scale, 0f);
 			Height.Set(TextureAssets.InventoryBack9.Value.Height * scale, 0f);

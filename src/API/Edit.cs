@@ -1,4 +1,5 @@
-﻿using Terraria.ModLoader;
+﻿using System;
+using Terraria.ModLoader;
 
 namespace SerousCommonLib.API {
 	/// <summary>
@@ -6,11 +7,26 @@ namespace SerousCommonLib.API {
 	/// </summary>
 	public abstract class Edit : ILoadable {
 		#pragma warning disable CS1591
-		public void Load(Mod mod) => LoadEdits();
+		private bool _loaded;
+
+		public void Load(Mod mod) {
+			try {
+				LoadEdits();
+				_loaded = true;
+			} catch (MissingMethodException ex) {
+				_loaded = false;
+				mod.Logger.Warn($"Skipping edit {GetType().FullName} due to API mismatch: {ex.Message}");
+			}
+		}
 
 		public abstract void LoadEdits();
 
-		public void Unload() => UnloadEdits();
+		public void Unload() {
+			if (!_loaded)
+				return;
+
+			UnloadEdits();
+		}
 
 		public abstract void UnloadEdits();
 	}

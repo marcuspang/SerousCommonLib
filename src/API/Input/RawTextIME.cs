@@ -96,7 +96,7 @@ namespace SerousCommonLib.API.Input {
 			PlayerInput.WritingText = true;
 			Main.instance.HandleIME();
 
-			if (!Main.hasFocus)
+			if (!Main.instance.IsActive)
 				return;
 
 			Main.inputTextEnter = false;
