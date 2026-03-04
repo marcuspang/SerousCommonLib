@@ -16,7 +16,8 @@ namespace SerousCommonLib.API.Edits {
 			IL_UIElement.Recalculate -= Patch_UIElement_Recalculate;
 		}
 
-		private static void Patch_UIElement_Recalculate(ILContext il) => ILHelper.CommonPatchingWrapper(il, SerousUtilities.Instance, InjectAdditionalTypeChecks);
+		// UIElement.Recalculate IL changed in tModLoader 1.4.5; don't hard-fail mod loading if this optional hook can't apply.
+		private static void Patch_UIElement_Recalculate(ILContext il) => ILHelper.CommonPatchingWrapper(il, SerousUtilities.Instance, throwOnFail: false, InjectAdditionalTypeChecks);
 		
 		private static bool InjectAdditionalTypeChecks(ILCursor c, ref string badReturnReason) {
 			/*   IL_0028: ldarg.0
