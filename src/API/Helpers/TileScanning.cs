@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Terraria;
 
 namespace SerousCommonLib.API.Helpers {
@@ -19,18 +19,17 @@ namespace SerousCommonLib.API.Helpers {
 
 				SceneMetricsScanSettings settings = new SceneMetricsScanSettings {
 					VisualScanArea = null,
-					BiomeScanCenterPositionInWorld = worldCenter,
-					ScanOreFinderData = false
+					BiomeScanCenterPositionInWorld = worldCenter
 				};
 
 				DoBlockHooks = true;
 
-				sceneMetrics.ScanAndExportToMain(settings);
+				sceneMetrics.Scan(settings);
 
 				DoBlockHooks = false;
 
-				// Reset the player's biomes to reset
-				Main.LocalPlayer.ForceUpdateBiomes();
+				// Reset the player's biomes
+				Main.LocalPlayer.UpdateBiomes();
 
 				return sceneMetrics;
 			} catch {

@@ -76,9 +76,16 @@ namespace SerousCommonLib.API {
 					TryUpdateIndex(ref index, tooltips, "FavoriteDesc");
 
 					if (Main.LocalPlayer.chest != -1) {
-						ChestUI.GetContainerUsageInfo(out bool _, out Item[] chestinv);
+						// Inline GetContainerUsageInfo (removed in 1.4.5)
+						Item[] chestinv = null;
+						var lp = Main.LocalPlayer;
+						if (lp.chest > -1) chestinv = Main.chest[lp.chest].item;
+						else if (lp.chest == -2) chestinv = lp.bank.item;
+						else if (lp.chest == -3) chestinv = lp.bank2.item;
+						else if (lp.chest == -4) chestinv = lp.bank3.item;
+						else if (lp.chest == -5) chestinv = lp.bank4.item;
 
-						if (ChestUI.IsBlockedFromTransferIntoChest(item, chestinv))
+						if (chestinv != null && ChestUI.IsBlockedFromTransferIntoChest(item, chestinv))
 							TryUpdateIndex(ref index, tooltips, "NoTransfer");
 					}
 				}
@@ -97,12 +104,9 @@ namespace SerousCommonLib.API {
 
 							int attackSpeedScalingTooltipVisibility = ModLoader.attackSpeedScalingTooltipVisibility;
 
-							if (item.DamageType == DamageClass.MeleeNoSpeed || ItemID.Sets.BonusAttackSpeedMultiplier[item.type] == 0f) {
+							if (item.DamageType == DamageClass.MeleeNoSpeed || ItemID.Sets.NoMeleeSpeedBonus[item.type]) {
 								if (attackSpeedScalingTooltipVisibility == 0)
 									TryUpdateIndex(ref index, tooltips, "NoSpeedScaling");
-							} else if (ItemID.Sets.BonusAttackSpeedMultiplier[item.type] != 1f) {
-								if (attackSpeedScalingTooltipVisibility <= 1)
-									TryUpdateIndex(ref index, tooltips, "SpecialSpeedScaling");
 							}
 						}
 
@@ -130,7 +134,7 @@ namespace SerousCommonLib.API {
 					if (item.vanity)
 						TryUpdateIndex(ref index, tooltips, "Vanity");
 
-					if (!item.vanity && item.FitsAccessoryVanitySlot)
+					if (!item.vanity && item.accessory)
 						TryUpdateIndex(ref index, tooltips, "VanityLegal");
 
 					if (item.defense > 0)
